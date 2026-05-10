@@ -1,0 +1,57 @@
+body {
+    margin: 20px;
+}
+
+.card-img {
+    width: 180px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.4);
+    height: 200px; /* Keep same as width */
+    border-radius: 40%; /* Makes it circular */
+    object-fit: cover; /* Ensures image covers area without distortion */
+}
+
+.card-img:hover {
+    border-radius: 20%;
+    transition: all 600ms;
+    background-color: #444; /* إضافة تأثير بصري اختياري */
+    transition: 0.3s; /* Smooth transition */
+    transform: scale(1.15); /* تكبير الصورة */
+    filter: blur(0px) !important;
+    z-index: 100;
+    position: relative;
+}
+.card {
+    padding: 20px;
+    display: flex;
+    justify-content: space-around;
+    width: 400px;
+    margin: 100px auto;
+    border: 6px solid #333232;
+    color: rgb(242, 255, 0);
+    background: #585858;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    transition: filter 0.3s ease;
+}
+
+.tx {
+    text-align: center;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.4);
+    border-radius: 20px;
+    transition: all 500ms;
+    font-size: 19px;
+}
+.tx:hover {
+    font-size: 30px; /* قللت الحجم قليلاً لأن 88px كبير جداً على الكارت */
+    background-color: #444; /* إضافة تأثير بصري اختياري */
+}
+
+.card:has(.card-img:hover) {
+    /* ملاحظة: خاصية :has مدعومة في أغلب المتصفحات الحديثة */
+    background: #333; 
+    transition: 0.4s;
+}
+
+.card-img:hover ~ .tx {
+    filter: blur(8px);
+    transition: 0.3s;
+}
